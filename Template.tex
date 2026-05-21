@@ -1,0 +1,521 @@
+%%%%%
+%%%%%  Use LUALATEX, not LATEX.
+%%%%%
+%%%%
+\documentclass[]{VUMIFTemplateClass}
+
+\usepackage{indentfirst}
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+\usepackage{mathtools}
+\usepackage{physics}
+\usepackage{graphicx}
+\usepackage{verbatim}
+\usepackage[hidelinks]{hyperref}
+\usepackage{color,algorithm,algorithmic}
+\usepackage[nottoc]{tocbibind}
+\usepackage{tocloft}
+\usepackage{array}
+
+\usepackage{booktabs}   % For professional table lines (\toprule, \midrule, \bottomrule)
+\usepackage{tabularx}   % For adjustable-width columns
+\usepackage{longtable}   % For multi-page table handling
+\usepackage{geometry}    % For page margins setting
+\geometry{a4paper, margin=0.8in}
+
+\usepackage{titlesec}
+\newcommand{\sectionbreak}{\clearpage}
+
+\makeatletter
+\renewcommand{\fnum@algorithm}{\thealgorithm}
+\makeatother
+\renewcommand\thealgorithm{\arabic{algorithm} algorithm}
+
+\usepackage{biblatex}
+\bibliography{bibliografija}
+%% to change the numbering (numeric or alphabetic) of bibliographic sources, make the change in VUMIFTemplateClass.cls, line 139
+
+% Author's MACROS
+\newcommand{\EE}{\mathbb{E}\,} % Mean
+\newcommand{\ee}{{\mathrm e}}  % nice exponent
+\newcommand{\RR}{\mathbb{R}}
+
+
+\studyprogramme{Software Engineering} %Write your study programme (example – Software engineering, Financial and Actuarial Mathematics, etc.)
+\worktype{Laboratory 2} % Bachelor's thesis or Master's thesis
+\worktitle{Building EA: Retailer Company Merger}
+\secondworktitle{}
+\workauthor{Eimantas Gegužis, Juozas Streikus, Murilo Amais Bracero}
+
+%There may be more than one author, in which case each author is written from a new line which is added in Titlepage.tex or LongerTitlePage.tex
+%\secondauthor{Name Surname} %If present, otherwise delete
+
+\supervisor{Audrius Džiaugys}
+
+\begin{document}
+\selectlanguage{english}
+
+\onehalfspacing
+\input{TitlePage}
+
+
+\singlespacing
+\selectlanguage{english}
+
+%Turinys
+\tableofcontents
+\onehalfspacing
+
+\section{Considerations}
+
+\subsection{Principles}
+
+\begin{longtable}{ c >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{4.2cm} }
+\caption{Principles Table} \label{tab:arch_principles} \\
+\toprule
+\textbf{Index} & \textbf{Principle} & \textbf{Statement} & \textbf{Rationale} & \textbf{Implications} \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{c}{{\bfseries \tablename\ \thetable{Principles Table}}} \\
+\toprule
+\textbf{Index} & \textbf{Principle} & \textbf{Statement} & \textbf{Rationale} & \textbf{Implications} \\
+\midrule
+\endhead
+
+\midrule
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+% Principle 1
+1 & \textbf{Unified Customers Repository} & 
+Customer data is captured, stored and maintained across all online and physical stores as a single source of truth. & 
+Currently, Company A and B have different systems with a different customer base. With the Omnichannel initiative, the need of a single data store for customers data is required to enable a seamless shopping experience, loyalty programs and other future projects. & 
+Requires a consolidation and conciliation of the 2 customer data stores, requiring master data management and de-duplication techniques, and the unification of CRM and loyalty program logic and data. \\ \midrule
+
+% Principle 2
+2 & \textbf{Unified Customer Experience} & 
+Customer can browse, buy, collect and return products in all available channels, physical and online, without inconsistencies. & 
+Currently there is a clear difference for the customer when he is buying from Company A or B and, given the Omnichannel initiative, this needs a behaviour change to be one system from the customer's perspective. & 
+Processes needs to be redesigned to consider the whole customer process instead the per-channel base, implying in synchronised inventory, pricing, taxes and promotion across channels (Online and POS systems), which can be done though APIs and data catalogs. \\ \midrule
+
+% Principle 3
+3 & \textbf{Real-Time Inventory Visibility} & 
+Stock quantities are visible and synchronised in real time across the warehouses and stores. & 
+Inventory is currently fragmented between Company A warehouse, outsourced warehouses, and store stock. With the Omnichannel initiative, a supply chain optimisation requires a single source of truth for inventory. & 
+Requires a shared inventory management system that integrates with the owned and outsources warehouses, and all franchised and owned stores. To enable that, these parties need to feed their stock data into the system and update it regularly based on customer's orders. \\ \midrule
+
+% Principle 4
+4 & \textbf{Core process should be standardised with justified regional changes} & 
+Core business processes, like procurement, order management, returns and customer service, should be standardised across the merged organisation, with regional adjustments allowed only when justified by the channel, franchise or regional compliance. & 
+The two companies have different cultures. Without a standardisation effort, they will produce two distinct business process in the same new merged company. However, different places have different ways to interact with shopping and purchases, requiring flexibility to allow this differences within the processes. & 
+A target operation model should be defined, pointing processes owners across merged companies. \\ \midrule
+
+% Principle 5
+5 & \textbf{Consistent branch across owned and franchised stores} & 
+All customer-facing touchpoints (online portal, POS, physical stores) should present consistent branding, pricing logic, product information, and service standards. & 
+Given the franchise expansion initiative and the challenge to keep brand consistency, a single brand identity should be taken and used across all channels. & 
+Will require a franchise management software with standardised operating procedures (aligned with Principle 4), and shared training modules. Franchisees should adopt the central systems as soon as possible for product, pricing and reporting, implying in a governance over franchise compliance. \\ \midrule
+
+% Principle 6
+6 & \textbf{Always Data-Driven Decisions} & 
+Commercial and Operational decisions should be informed and gounded by analytics drawn from unified, organisation-wide data. & 
+Data-drive principle is a strength of Company A and one of the reasons for the merge. Extending this quality across the merged company is a source of competitive advantage and supports tailored marketing, demand planning and channel optimization. & 
+Requires data consolidation and harmonisation as a pre-condition for trusted analytics system implementation, ensuring data quality and deduplication (aligned with Principle 1 and 3), with reporting and analytics covering all channels. \\ \midrule
+
+% Principle 7
+7 & \textbf{Buy Before Build} & 
+The merged organisation should favour proven and scalable off-the-shelf platforms over in-house specific solutions, unless this capability is a potential competitive differentiator. & 
+With the requirement to multi-region expansion, there is a pressure for quick integration and support this future growth and, in this context, scalability and cost efficiency are important factors and explicit IT considerations. Building everything from scratch slows down the integration and raise costs. & 
+Cloud adoption strategy should be decided, with an expansion of the existing technology of Company A. This implies in favouring commercial products that are configurable and provide an API for operation. \\ \midrule
+
+% Principle 8
+8 & \textbf{Build to be global} & 
+Systems and processes are designed to be extended globally, supporting new countries and markets without major refactoring. & 
+Expansion to other region/countries is an explicit future indicator of successful for the merged organisation, so creating processes focusing only in existing regions will create debts that will imply in more work later. & 
+Requires the system to support multiple currencies, languages and compliance jurisdictions, implying in a generalisation of data models to avoid country-specific assumptions. When needed, this can be de-prioritised in case of required immediate integration needs, but never contradicted. \\ \midrule
+
+% Principle 9
+9 & \textbf{Unified Product Catalog} & 
+All products, regardless of source, are defined once in an unified product catalog data store that serves all channels, stores and partners. & 
+The two merger companies already have an overlapping product source, since franchised shops resell products of Company A, but the majority of products from Company B comes from a different source. By combining their portfolio, we enable new sales opportunities, remove duplicates and create a new single source of truth for products that can be used either internally and externally with partners. & 
+Requires a Product Information Management capability and de-duplication of the overlapping catalog between the merger companies, enabling new bundles and cross-sell relationships to be modelled. Afterwards, all channels should be integrated with this catalog. \\ \midrule
+
+% Principle 10
+10 & \textbf{Lean Digital Supply Chain} & 
+All supply chain operations, from the warehouse to sales, must be digitalized through internal inventory and communication systems, synchronising the entire organisation digitally. & 
+Given the Supply Chain Optimization principle, by digitalizing the process it is possible to apply Lean principles to the entire flow of the product, eliminating waste (e.g. duplicate products, incorrect stocking, improper delivery, etc.) and reducing cost. & 
+Requires a WMS and intense supplier collaboration to integrate both companies supplier bases, implying in a digital transformation in both outsourced and owned warehouses. \\
+
+\end{longtable}
+
+\subsection{Policies}
+
+\begin{longtable}{ c >{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}p{9.5cm} }
+\caption{External Policies} \label{tab:external_policies} \\
+\toprule
+\textbf{Index} & \textbf{Policy} & \textbf{Description} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{c}{{\bfseries \tablename\ \thetable{}}} \\
+\toprule
+\textbf{Index} & \textbf{Policy} & \textbf{Description} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{{External Policies}} \\
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 & \textbf{PII Data processing and storage must be in compliance with GDPR} & 
+All processing and storage of PII related to customers, employees, partners or other third parties must comply with the GDPR, requiring plans for processing, data subject rights, breach notification timelines, and cross-border transfer restrictions. \\ \midrule
+
+2 & \textbf{PII Data Retainment and Destruction} & 
+PII Data must have a retention plan depending of the purpose it was collected for, or required by law, and must be securely destroyed at this end of this period. \\ \midrule
+
+3 & \textbf{Payment Card Data must be handled in a PCI DSS Compliant Manner} & 
+Credit and debit card data must be stores, transmitted, and processed only in PCI DSS compliant environment, using compliant encryption and tokenization. \\ \midrule
+
+4 & \textbf{Cybersecurity Controls Must Meet Applicable Regulatory Requirements} & 
+Network and information systems must be secured to the standard required by applicable cybersecurity regulation, including, but not limited to:
+\begin{itemize}
+    \item Encryption of data at-rest and in-transit
+    \item Incident Planning, Detection and Report
+    \item Risk-Management obligations
+\end{itemize} \\
+
+\end{longtable}
+
+\begin{longtable}{ c >{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}p{9.5cm} }
+\caption{Internal Policies} \label{tab:internal_policies} \\
+\toprule
+\textbf{Index} & \textbf{Policy} & \textbf{Description} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{c}{{\bfseries \tablename\ \thetable{}}} \\
+\toprule
+\textbf{Index} & \textbf{Policy} & \textbf{Description} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{{Internal Policies}} \\
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+5 & \textbf{No Sensitive or PII Data on Unmanaged Devices} & 
+All sensitive or PII Data must not be stored in any unmanaged devices or endpoints. \\ \midrule
+
+6 & \textbf{Customer and Commercial Data Sharing} & 
+Customer and Commercial Data Sharing should only be shared with partners only on a need-to-know, contractually-government basis, having access only to the data they are required to operate in their stored and serve to their customers. Any other type of sharing of this type of data must be governed by contract and limited in scope. If the data is tagged as ``strategic'', it cannot be shared with any other party. \\ \midrule
+
+7 & \textbf{Third Party in the Supply Chain Must Meet the Organisation's Data and Security Standards} & 
+All third party performing warehouse, logistics, or fulfilment activities must contractually meet the organisation's security, data protection, and data exchange standards, and must integrate with central systems through supplied interfaces only. \\ \midrule
+
+8 & \textbf{Each Data Domain Must Have a Single Source Of Truth} & 
+Each data domain of the organisation should have exactly one data store considered as source of truth. This data can be used and stored in temporary alternative data sources, but they should never compete with the master data. \\ \midrule
+
+9 & \textbf{All New IT Initiatives Must Have Architecture and Compliance Approval} & 
+Outlines and Designs for new IT initiatives must be reviewed and approved by Enterprise Architecture, System Architecture and Compliance teams, which can have their own policies of review, in order to be implemented. \\
+
+\end{longtable}
+
+\subsection{Conceptual Data Model}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/datamodel.png}
+    \caption{Data Model Diagram}
+    \label{fig:datamodel}
+\end{figure}
+
+\section{Vision}
+
+\subsection{Business Capability Model}
+
+\subsubsection{Purpose}
+Provide a shared, stable map of all business capabilities the merged Company A+B needs to have, independent of organisational structure or IT systems.
+
+\subsubsection{Capability Domains}
+
+\begin{longtable}{ >{\raggedright\arraybackslash\bfseries}p{4cm} >{\raggedright\arraybackslash}p{10.5cm} }
+    \caption{Capability domains of Business Capability Model} \label{tab:bcm_capability_domains} \\
+    \toprule
+    \textbf{Domain} & \textbf{Capabilities} \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{2}{c}{{\bfseries \tablename\ \thetable{}}} \\
+    \toprule
+    \textbf{Domain} & \textbf{Capabilities} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{2}{r}{{Capability domains of Business Capability Model}} \\
+    \bottomrule
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+    Customer and loyalty & customer identity, loyalty and rewards, CRM and segmentation, customer service, privacy and consent, customer analytics  \\ \midrule
+
+    Product, pricing and catalog & unified product catalog, PIM, pricing and promotions, supplier and sourcing management \\ \midrule
+
+    Sales and order management & omnichannel commerce, e-commerce platform, store operations and POS, franchise management, order processing and lifecycle, click and collect fulfilment, returns and refunds, payment processing \\ \midrule
+
+    Inventory and supply chain & real-time inventory visibility, warehouse management, supplier integration and procurement, logistics and delivery, demand planning and forecasting, supply chain analytics, outsourced warehouse coordination, store stock management \\ \midrule
+
+    Enterprise support & IT management, HR and workforce, finance and controlling, legal and compliance, enterprise reporting and analytics \\
+
+\end{longtable}
+
+\subsubsection{Heatmap Priorities}
+
+\begin{longtable}{ >{\raggedright\arraybackslash\bfseries}p{3.5cm} >{\raggedright\arraybackslash}p{11cm} }
+    \caption{Capability Heatmap Priorities} \label{tab:heatmap_priorities} \\
+    \toprule
+    \textbf{Priority Level} & \textbf{Target Capabilities} \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{2}{c}{{\bfseries \tablename\ \thetable{}}} \\
+    \toprule
+    \textbf{Priority Level} & \textbf{Target Capabilities} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{2}{r}{{Capability Heatmap Priorities}} \\
+    \bottomrule
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+    Strategic & Customer identity and unified profile, loyalty and rewards, omnichannel commerce, e-commerce platform, order processing and lifecycle, click and collect fulfilment, real-time inventory visibility, unified product catalog. \\ \midrule
+
+    Important & CRM and segmentation, customer analytics, PIM, pricing and promotions, store operations and POS, franchise management, returns and refunds, warehouse management, supplier integration and procurement, demand planning and forecasting. \\ \midrule
+
+    Regular & Customer service and support, privacy and consent, supplier and sourcing management, logistics and delivery, payment processing, supply chain analytics, outsourced warehouse coordination, store stock management, all enterprise support capabilities. \\
+
+\end{longtable}
+
+\subsubsection{Business Value}
+
+Provides a common language between business and IT leadership for prioritising investments. Heatmapping surfaces the capabilities most critical to the merger and omnichannel transformation, enabling top-down initiative planning.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/businesscapabilitymodel.png}
+    \caption{Business Capability Model Diagram}
+    \label{fig:businesscapabilitymodel}
+\end{figure}
+
+\subsection{Target State Architecture}
+
+\subsubsection{Purpose}
+Describe the desired long-term future state of Company A+B from both a business and IT perspective, to be achieved by 2027.
+
+\subsubsection{Architecture Layers}
+
+\begin{longtable}{ >{\raggedright\arraybackslash\bfseries}p{4cm} >{\raggedright\arraybackslash}p{10.5cm} }
+    \caption{Target State Architecture Layers} \label{tab:architecture_layers} \\
+    \toprule
+    \textbf{Layer} & \textbf{Components and Platforms} \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{2}{c}{{\bfseries \tablename\ \thetable{}}} \\
+    \toprule
+    \textbf{Layer} & \textbf{Components and Platforms} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{2}{r}{{Target State Architecture Layers}} \\
+    \bottomrule
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+    Channels & E-commerce platform, POS (owned stores), POS (franchise stores), mobile app, partner / marketplace integrations. \\ \midrule
+
+    Integration & A single API gateway and integration layer connecting all channels to core platforms, ensuring consistent data flow and decoupled architecture across the organisation. \\ \midrule
+
+    Core Platforms & 
+    \textbf{Customer Master and CRM:} Unified customer identity and relationship management. \par\vspace{0.1cm}
+    \textbf{Product Information Management (PIM):} Single source of truth for all product data. \par\vspace{0.1cm}
+    \textbf{Order Management System (OMS):} Cross-channel order lifecycle and fulfilment coordination. \par\vspace{0.1cm}
+    \textbf{Inventory Visibility Service:} Real-time stock availability across stores and warehouses. \par\vspace{0.1cm}
+    \textbf{Loyalty and Rewards:} Unified loyalty programme across all channels. \par\vspace{0.1cm}
+    \textbf{Pricing and Promotions Engine:} Consistent pricing and promotion logic across channels. \par\vspace{0.1cm}
+    \textbf{Payment Processing:} Unified payment handling. \par\vspace{0.1cm}
+    \textbf{Warehouse Management System (WMS):} Coordination of owned and outsourced warehouses. \\ \midrule
+
+    Data and Analytics Layer & 
+    \textbf{Unified Customer Data:} Consolidated customer profiles and consent records. \par\vspace{0.1cm}
+    \textbf{Unified Product Catalog:} Deduplicated, governed product master data. \par\vspace{0.1cm}
+    \textbf{Enterprise Analytics and Reporting:} Cross-organisation dashboards and KPIs. \par\vspace{0.1cm}
+    \textbf{Supply Chain and Stock Data:} End-to-end inventory and logistics data. \\ \midrule
+
+    External Partners & Suppliers, logistics providers, outsourced warehouses, and payment gateways integrated via controlled API contracts. \\
+
+\end{longtable}
+
+\subsubsection{Business Value}
+Provides a single shared picture of where the organisation is heading, enabling all IT initiatives to be assessed against a common destination. Guides investment decisions and prevents fragmented or contradictory platform choices during the merger integration.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/targetstatearchitecture.png}
+    \caption{Target State Architecture}
+    \label{fig:targetstatearchitecture}
+\end{figure}
+
+\subsection{IT Investment Roadmap}
+
+\subsubsection{Purpose}
+Show all planned IT initiatives across capability domains in sequence, with timing and funding status, covering the 2025–2027 planning horizon.
+
+\subsubsection{Initiatives}
+
+\begin{longtable}{ >{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}p{4cm} c c }
+    \caption{IT Initiatives Timeline and Status} \label{tab:it_initiatives} \\
+    \toprule
+    \textbf{Initiative} & \textbf{Capability Domain} & \textbf{Timeline} & \textbf{Status} \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{4}{c}{{\bfseries \tablename\ \thetable{}}} \\
+    \toprule
+    \textbf{Initiative} & \textbf{Capability Domain} & \textbf{Timeline} & \textbf{Status} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{4}{r}{{IT Initiatives Timeline and Status}} \\
+    \bottomrule
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+    Customer and Loyalty Unification & Customer and loyalty & 2025 H1 & Funded \\ \midrule
+    Unified Product and Pricing & Product, pricing and catalog & 2025 H2 & Funded \\ \midrule
+    Inventory Visibility and Fulfilment & Inventory and supply chain & 2025 H2 & Funded \\ \midrule
+    Omnichannel Order and Returns & Sales and order management & 2025 H2 -- 2026 H1 & Approved \\ \midrule
+    Franchise Enablement and Governance & Sales and order management & 2026 H1 -- 2026 H2 & Planned \\ \midrule
+    Enterprise Reporting and Analytics & Enterprise support & 2026 H2 -- 2027 & Planned \\
+
+\end{longtable}
+
+\subsubsection{Sequencing Rationale}
+\begin{itemize}
+    \item \textbf{Customer and Loyalty Unification starts first:} A unified customer identity is a prerequisite for all omnichannel capabilities.
+    \item \textbf{Inventory Visibility and Unified Product run in parallel in 2025 H2:} The organisation must know what it sells and where stock is before cross-channel orders can be fulfilled.
+    \item \textbf{Omnichannel Order and Returns follows:} Only viable once customer, product and inventory foundations are in place.
+    \item \textbf{Franchise Enablement runs from 2026:} Important for brand consistency and scale, but not a blocker for the core omnichannel rollout.
+    \item \textbf{Enterprise Reporting and Analytics is last:} Meaningful cross-organisation reporting requires all source systems to be running and producing consistent data.
+\end{itemize}
+
+\subsubsection{Business Value}
+Provides business and IT leaders with an agreed delivery schedule, connects IT investments to business capabilities, and ensures initiatives are launched in a dependency-aware order. Serves as the primary input to the Initiative Delivery process.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/itinvestmentroadmap.png}
+    \caption{IT Investment Roadmap}
+    \label{fig:itinvestmentroadmap}
+\end{figure}
+
+\section{Roadmap Sequencing Rationale}
+
+\subsection{Initiative order and dependencies}
+
+\begin{enumerate}
+    \item \textbf{Customer and Loyalty Unification -- 2025 H1} \\
+    A single customer identity is the foundation for everything omnichannel. Without it, there is no way to recognise the same customer across online and physical channels, run unified loyalty programmes, or personalise the experience. All downstream initiatives depend on this being in place first.
+    \item \textbf{Inventory Visibility and Fulfilment} and \textbf{Unified Product and Pricing -- 2025 H2}
+    Before omnichannel orders can be taken, the organisation needs to know what it is selling and where stock is available. These two initiatives run in parallel — a unified product catalog ensures consistent product data across channels, while real-time inventory visibility ensures stock availability is accurate and can support cross-channel fulfilment decisions.
+    
+    \item \textbf{Omnichannel Order and Returns -- 2025 H2 to 2026 H1} \\
+    Only possible once customers, products and inventory are unified. This initiative introduces cross-channel ordering, click and collect, and unified returns — the capabilities that make the merger visible and valuable to the end customer.
+
+    \item \textbf{Franchise Enablement and Governance -- 2026 H1 to 2026 H2} \\
+    Bringing franchised stores into the merged operating model is important but not a blocker for the core omnichannel initiatives. It runs in parallel once the foundational platforms are stable, extending the reach of unified processes and data to partner-owned stores.
+
+    \item \textbf{Enterprise Reporting and Analytics -- 2026 H2 to 2027} \\
+    Meaningful cross-organisation reporting requires all other systems to be running and producing consistent data. This initiative is deliberately last — it consolidates data from customer, product, order and supply chain systems into a single reporting layer, enabling performance management across the merged organisation.
+
+\end{enumerate}
+
+\subsection{Dependency Summary}
+
+\begin{longtable}{ >{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}p{4cm} c c }
+    \caption{Dependency Summary of Roadmap} \label{tab:roadmap_summary} \\
+    \toprule
+    \textbf{Initiative} & \textbf{Depends on} \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{2}{c}{{\bfseries \tablename\ \thetable{}}} \\
+    \toprule
+    \textbf{Initiative} & \textbf{Depends on} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{2}{r}{{Dependency Summary of Roadmap}} \\
+    \bottomrule
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+    Customer and Loyalty Unification & -- \\ \midrule
+    Inventory Visibility and Fulfilment & Customer Unification \\ \midrule
+    Unified Product and Pricing & Customer Unification \\ \midrule
+    Omnichannel Order and Returns & All three above \\ \midrule
+    Franchise Enablement and Governance & Omnichannel Order and Returns \\ \midrule
+    Enterprise Reporting and Analytics & All initiatives above \\ 
+
+\end{longtable}
+
+\printbibliography[title = {References and sources}]
+
+
+\appendix
+\renewcommand{\thesection}{Appendix \arabic{section}. }
+
+\section{\phantom{Appendix} Examples of citations}
+In the document \textit{bibliography.bib}, you need to add all the cited sources and after using the function \textit{\{\textbackslash cite\{name of the cited object\}\}} the corresponding source will be added to the list of literature sources.
+
+
+\textit{bibliography.bib} provides examples of some of the most commonly cited types of sources:
+\begin{itemize}
+    \item web pages (\textit{@online}) \cite{PvzInternetinisPuslapis},
+    \item datasets (\textit{@dataset}) \cite{dataset}
+    \item articles (\textit{@article}) \cite{PvzStraipsnLt, PvzStraipsnEn}, 
+    \item articles from conferences (\textit{@inproceedings}) \cite{PvzKonfLt, PvzKonfEn}, 
+    \item books (\textit{@book}) \cite{PvzKnygLt, PvzKnygEn}, 
+    \item theses (\textit{@thesis or mastersthesis/phdthesis} \cite{PvzMagistrLt, PvzPhdEn})
+    \item electronic publications (\textit{@misc}) \cite{PvzElPubLt, PvzElPubEn}
+\end{itemize}
+
+Examples are also provided for ChatGPT citation, both in general \cite{chatgpt_bendrai} and for a specific conversation \cite{chatgpt_pokalbis}.
+
+\end{document}

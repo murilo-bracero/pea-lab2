@@ -1,0 +1,14 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'Template.blg'
+[33] biber:340> INFO - === Thu May 21, 2026, 22:18:23
+[40] Biber.pm:419> INFO - Reading 'Template.bcf'
+[72] Biber.pm:979> INFO - Found 14 citekeys in bib section 0
+[82] Biber.pm:4419> INFO - Processing section 0
+[91] Biber.pm:4610> INFO - Looking for bibtex file 'bibliografija.bib' for section 0
+[92] bibtex.pm:1713> INFO - LaTeX decoding ...
+[100] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliografija.bib'
+[155] UCollate.pm:68> INFO - Overriding locale 'lt-LT' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[155] UCollate.pm:68> INFO - Overriding locale 'lt-LT' defaults 'variable = shifted' with 'variable = non-ignorable'
+[155] Biber.pm:4239> INFO - Sorting list 'anyt/global//global/global' of type 'entry' with template 'anyt' and locale 'lt-LT'
+[162] bbl.pm:660> INFO - Writing 'Template.bbl' with encoding 'UTF-8'
+[165] bbl.pm:763> INFO - Output to Template.bbl
