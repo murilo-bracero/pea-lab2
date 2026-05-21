@@ -24,5 +24,18 @@
 \contentsline {section}{\numberline {3}Roadmap Sequencing Rationale}{17}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Initiative order and dependencies}{17}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Dependency Summary}{17}{subsection.3.2}%
-\contentsline {section}{\numberline {Appendix 1. }\phantom {Appendix} Examples of citations}{20}{appendix.A}%
+\contentsline {section}{\numberline {4}Outlines}{19}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Outline 1: Customer and Loyalty Unification}{19}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Outline 2: Unified Product and Pricing}{19}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Outline 3: Inventory Visibility and Fulfilment}{19}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Outline 4: Omnichannel Order and Returns}{20}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Outline 5: Franchise Enablement and Governance}{20}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Outline 6: Enterprise Reporting and Analytics}{21}{subsection.4.6}%
+\contentsline {section}{\numberline {5}Designs}{22}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Design 1: Customer Master and Loyalty Integration}{22}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Design 2: Product Information and Pricing}{23}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Design 3: Order Management and Returns}{23}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Design 4: Inventory Visibility and Fulfilment}{24}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Design 5: Store and Franchise Integration}{25}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Design 6: Enterprise Reporting and Analytics}{26}{subsection.5.6}%
 \xpginauxfilefalse 
