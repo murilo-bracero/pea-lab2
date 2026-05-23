@@ -228,6 +228,10 @@ INPUT ./images/targetstatearchitecture.png
 INPUT ./images/targetstatearchitecture.png
 INPUT ./images/itinvestmentroadmap.png
 INPUT ./images/itinvestmentroadmap.png
+INPUT ./images/landscape.png
+INPUT ./images/landscape.png
+INPUT ./images/inventory.png
+INPUT ./images/inventory.png
 INPUT ./Template.aux
 INPUT ./Template.run.xml
 OUTPUT Template.run.xml

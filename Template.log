@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2026.5.17)  22 MAY 2026 15:15
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  (format=lualatex 2026.5.17)  23 MAY 2026 15:48
  restricted system commands enabled.
  file:line:error style messages enabled.
 **/workspace/Template.tex
@@ -116,12 +116,12 @@ Package polyglossia Info: Setting LuaTeX font renderer to Harfbuzz.
 ) (/usr/share/texlive/texmf-dist/tex/latex/polyglossia/gloss-lithuanian.ldf
 File: gloss-lithuanian.ldf polyglossia: module for Lithuanian
 Module polyglossia Info: Language data for lithuanian
-(polyglossia)            lefthyphenmin	2
-(polyglossia)            loader	loadhyph-lt.tex
 (polyglossia)            hyphenation	
-(polyglossia)            righthyphenmin	2
+(polyglossia)            patterns	hyph-lt.pat.txt
+(polyglossia)            loader	loadhyph-lt.tex
 (polyglossia)            synonyms	
-(polyglossia)            patterns	hyph-lt.pat.txt on input line 16
+(polyglossia)            righthyphenmin	2
+(polyglossia)            lefthyphenmin	2 on input line 16
 Module polyglossia Info: Language lithuanian was not yet loaded; created with id 2 on input line 16
 )
 Package polyglossia Info: Default language is lithuanian.
@@ -1070,13 +1070,13 @@ LaTeX Info: Redefining \ttfamily on input line 3.
 LaTeX Info: Redefining \rmfamily on input line 4.
 LaTeX Info: Redefining \sffamily on input line 4.
 LaTeX Info: Redefining \ttfamily on input line 4.
-)
+ [2
+
+])
 \tf@toc=\write4
 
 \openout4 = Template.toc
- [2
-
-]
+ [3]
 Overfull \hbox (25.13376pt too wide) in alignment at lines 72--77
  [][][][][] 
  []
@@ -1101,45 +1101,53 @@ Overfull \hbox (25.13376pt too wide) in alignment at lines 90--152
  [][][][][] 
  []
 
-[3
+[4
 
-] [4] [5] [6] [7] [8]
-<images/datamodel.png, id=177, 1606.0pt x 1010.77625pt>
+] [5] [6] [7] [8] [9]
+<images/datamodel.png, id=218, 1606.0pt x 1010.77625pt>
 File: images/datamodel.png Graphic file (type png)
 <use images/datamodel.png>
 Package luatex.def Info: images/datamodel.png  used on input line 238.
 (luatex.def)             Requested size: 489.10287pt x 307.83131pt.
- [9] [10<./images/datamodel.png>] [11] [12] [13] [14
+ [10] [11<./images/datamodel.png>] [12] [13] [14] [15
 
 ]
-<images/businesscapabilitymodel.png, id=212, 984.67876pt x 703.62875pt>
+<images/businesscapabilitymodel.png, id=253, 984.67876pt x 703.62875pt>
 File: images/businesscapabilitymodel.png Graphic file (type png)
 <use images/businesscapabilitymodel.png>
 Package luatex.def Info: images/businesscapabilitymodel.png  used on input line 515.
 (luatex.def)             Requested size: 489.10287pt x 349.50516pt.
- [15] [16<./images/businesscapabilitymodel.png>]
-<images/targetstatearchitecture.png, id=223, 944.52875pt x 539.01375pt>
+ [16] [17<./images/businesscapabilitymodel.png>]
+<images/targetstatearchitecture.png, id=264, 944.52875pt x 539.01375pt>
 File: images/targetstatearchitecture.png Graphic file (type png)
 <use images/targetstatearchitecture.png>
 Package luatex.def Info: images/targetstatearchitecture.png  used on input line 577.
 (luatex.def)             Requested size: 489.10287pt x 279.12085pt.
- [17] [18<./images/targetstatearchitecture.png>]
-<images/itinvestmentroadmap.png, id=234, 1004.75375pt x 577.15625pt>
+ [18] [19<./images/targetstatearchitecture.png>]
+<images/itinvestmentroadmap.png, id=276, 1004.75375pt x 577.15625pt>
 File: images/itinvestmentroadmap.png Graphic file (type png)
 <use images/itinvestmentroadmap.png>
 Package luatex.def Info: images/itinvestmentroadmap.png  used on input line 633.
 (luatex.def)             Requested size: 489.10287pt x 280.95082pt.
- [19] [20<./images/itinvestmentroadmap.png>] [21
+ [20] [21<./images/itinvestmentroadmap.png>] [22]
+<images/landscape.png, id=297, 1407.2575pt x 763.85374pt>
+File: images/landscape.png Graphic file (type png)
+<use images/landscape.png>
+Package luatex.def Info: images/landscape.png  used on input line 723.
+(luatex.def)             Requested size: 489.10287pt x 265.47627pt.
+ [23
 
-] [22] [23
+]
+<images/inventory.png, id=302, 1050.92625pt x 613.29124pt>
+File: images/inventory.png Graphic file (type png)
+<use images/inventory.png>
+Package luatex.def Info: images/inventory.png  used on input line 738.
+(luatex.def)             Requested size: 489.10287pt x 285.43015pt.
+ [24<./images/landscape.png>] [25<./images/inventory.png>] [26] [27
 
-] [24] [25] [26
+] [28] [29] [30
 
-] [27] [28] [29] [30]
-
-LaTeX Warning: Empty bibliography on input line 890.
-
-[31] (./Template.aux)
+] [31] [32] [33] [34] [35] (./Template.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -1150,19 +1158,19 @@ Package logreq Info: Writing requests to 'Template.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 27372 strings out of 476553
- 195390,1977958 words of node,token memory allocated
+ 27426 strings out of 476553
+ 195387,1977958 words of node,token memory allocated
  768 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 7 attribute, 108 glue_spec, 7 attribute_list, 1 write nodes
-   avail lists: 1:3,2:1509,3:566,4:88,5:2599,6:187,7:17478,8:2,9:1444,10:12,11:1412
- 48740 multiletter control sequences out of 65536+600000
+   avail lists: 1:1,2:1575,3:580,4:88,5:2600,6:195,7:17478,8:2,9:1444,10:12,11:1412
+ 48769 multiletter control sequences out of 65536+600000
  51 fonts using 29024351 bytes
- 123i,11n,141p,1143b,1900s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 123i,12n,141p,1143b,2213s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <fonts/Calibri/Calibri-it.ttf><fonts/Calibri/Calibri-bi.ttf><fonts/Calibri/Calibri-nm.ttf><fonts/Calibri/Calibri-bd.ttf>
-Output written on Template.pdf (31 pages, 605325 bytes).
+Output written on Template.pdf (35 pages, 699731 bytes).
 
-PDF statistics: 462 PDF objects out of 1000 (max. 8388607)
- 406 compressed objects within 5 object streams
- 98 named destinations out of 1000 (max. 131072)
- 345 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 558 PDF objects out of 1000 (max. 8388607)
+ 494 compressed objects within 5 object streams
+ 117 named destinations out of 1000 (max. 131072)
+ 441 words of extra memory for PDF output out of 10000 (max. 100000000)
 
