@@ -635,7 +635,7 @@ Provides business and IT leaders with an agreed delivery schedule, connects IT i
     \label{fig:itinvestmentroadmap}
 \end{figure}
 
-\section{Roadmap Sequencing Rationale}
+\subsection{Roadmap Sequencing Rationale}
 
 \subsection{Initiative order and dependencies}
 
@@ -687,6 +687,90 @@ Provides business and IT leaders with an agreed delivery schedule, connects IT i
     Enterprise Reporting and Analytics & All initiatives above \\ 
 
 \end{longtable}
+
+\section{Landscapes}
+
+Landscapes provide high-level technical descriptions of the IT landscape of the merged Company A+B. They serve as a reference knowledge base for architects and are used to rationalize the landscape, manage the lifecycle of IT assets, and plan new initiatives.
+
+\subsection{Landscape Diagram}
+
+\subsubsection{Purpose}
+Provide a structured visual overview of the current IT systems and their relationships across the merged organisation's capability domains.
+
+\subsubsection{As-Is Landscape Description}
+
+The As-Is Landscape Diagram maps the existing IT systems of Company A and Company B side by side, exposing the integration gaps that the merger must address.
+
+\textbf{Company A} operates a digital-first stack: an E-commerce Platform handling online sales, catalog, checkout and order entry; a CRM \& Loyalty system managing customer profiles and marketing; a Payment Gateway (third-party SaaS) covering online payments only; a Warehouse Management System (WMS) for the owned warehouse; an Analytics Platform providing BI dashboards and sales reporting; and a central Data Warehouse feeding the analytics layer.
+
+\textbf{Company B} operates a physical retail stack: POS systems across 5 owned stores and 10 franchise stores (the latter with minimal enterprise integration); a legacy on-premise Product Catalog with approximately 20\% overlap with Company A's catalog; an on-premise Inventory System tracking outsourced warehouse stock via batch updates; a basic Store Reporting tool operating in isolation; and an Outsourced Warehouse with no real-time data link.
+
+\textbf{Key integration gaps} identified in the diagram are:
+
+\begin{itemize}
+    \item \textbf{No shared customer identity} --- Company A's CRM and Company B's POS systems have no common customer identifier, preventing omnichannel recognition or unified loyalty.
+    \item \textbf{Catalog overlap} --- The two product catalogs share approximately 20\% of products with no reconciliation mechanism between them.
+    \item \textbf{No inventory link} --- Company A's WMS and Company B's Inventory System are entirely disconnected, making cross-channel stock visibility impossible.
+    \item \textbf{No analytics link} --- Company B's store and inventory data does not feed into Company A's Analytics Platform or Data Warehouse.
+    \item \textbf{Franchise isolation} --- The 10 franchise POS systems have minimal enterprise integration and contribute no data to central systems.
+\end{itemize}
+
+\subsubsection{Business Value}
+Gives architects and IT leads a shared reference for understanding the existing IT landscape, identifying integration gaps, and supporting decisions about system consolidation or replacement during the merger.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/landscape.png}
+    \caption{Landscape Diagram}
+    \label{fig:landscapediagram}
+\end{figure}
+
+\subsection{Inventories}
+
+\subsubsection{Purpose}
+Provide a structured catalog of all significant IT assets across Company A and Company B, describing their type, deployment model, lifecycle status, and key properties relevant to the merger integration.
+
+\subsubsection{Business Value}
+Allows architects to assess the overall fitness of the combined IT portfolio, identify duplicated or legacy systems, and inform decommissioning and consolidation decisions. Each system's status directly feeds into the sequencing of integration initiatives.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/inventory.png}
+    \caption{IT System Inventory}
+    \label{fig:inventory}
+\end{figure}
+
+\subsection{Enterprise System Portfolio}
+
+\subsubsection{Purpose}
+Map all significant IT systems of the merged Company A+B to the business capabilities defined in the Business Capability Model, showing their current status and strategic fit.
+
+\subsubsection{System Status Legend}
+
+\begin{longtable}{ >{\raggedright\arraybackslash\bfseries}p{3cm} >{\raggedright\arraybackslash}p{11cm} }
+    \caption{Enterprise System Portfolio Status Categories} \label{tab:esp_status} \\
+    \toprule
+    \textbf{Status} & \textbf{Description} \\
+    \midrule
+    \endfirsthead
+    \multicolumn{2}{c}{{\bfseries \tablename\ \thetable{}}} \\
+    \toprule
+    \textbf{Status} & \textbf{Description} \\
+    \midrule
+    \endhead
+    \midrule
+    \bottomrule
+    \endfoot
+    \bottomrule
+    \endlastfoot
+    Strategic & Systems that will be further expanded and invested in as part of the merger integration. \\ \midrule
+    Active & Systems that will be maintained in their current form without major change. \\ \midrule
+    Legacy & Systems that need to be replaced or decommissioned as part of the integration programme. \\ \midrule
+    Inactive & Systems that can be safely decommissioned without replacement. \\
+\end{longtable}
+
+\subsubsection{Business Value}
+Allows architects to identify duplicated, misused, or legacy systems across Company A and Company B, control the lifecycle of core applications, and feed transition decisions into the IT Investment Roadmap.
 
 \section{Outlines}
 
